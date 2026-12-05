@@ -1,8 +1,9 @@
 {
-  "package": "@lucide/lab@0.19.0",
-  "released": "2026-11-28",
+  "package": "@lucide/lab@0.22.0",
+  "released": "2026-12-02",
   "aliases": {
     "bowl-chopsticks": "bowl-chopsticks",
+    "grid-lines": "grid-lines",
     "jacket": "jacket",
     "layout-grid-plus": "layout-grid-plus",
     "stairs-arrow-down-left": "stairs-arrow-down-left",

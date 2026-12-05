@@ -1,10 +1,12 @@
 {
-  "package": "lucide-static@1.83.0",
-  "released": "2026-11-28",
+  "package": "lucide-static@1.88.0",
+  "released": "2026-12-05",
   "aliases": {
+    "accessibility": "person-wheelchair-mobility",
     "archive-restore": "archive-arrow-up",
     "badge-alert": "badge-exclamation-point",
     "battery-warning": "battery-exclamation-point",
+    "bike": "person-cycling",
     "bold": "letter-b",
     "book-alert": "book-exclamation-point",
     "circle-alert": "circle-exclamation-point",
@@ -20,6 +22,8 @@
     "fold-horizontal": "arrows-to-axis-dashed-vertical",
     "fold-vertical": "arrows-to-axis-dashed-horizontal",
     "heading": "letter-h",
+    "link-2": "link-horizontal",
+    "link-2-off": "link-horizontal-off",
     "mail-warning": "mail-exclamation-point",
     "message-circle-warning": "message-circle-exclamation-point",
     "message-square-warning": "message-square-exclamation-point",
@@ -27,7 +31,10 @@
     "music-2": "eighth-note",
     "music-3": "half-note",
     "music-4": "sixteenth-notes",
+    "navigation-2": "navigation-vertical",
+    "navigation-2-off": "navigation-vertical-off",
     "octagon-alert": "octagon-exclamation-point",
+    "person-standing": "person-arms-spread",
     "search-alert": "search-exclamation-point",
     "shield-alert": "shield-exclamation-point",
     "square-arrow-out-down-left": "square-arrow-down-left-exit",
@@ -39,11 +46,15 @@
     "square-m": "square-letter-m",
     "square-parking": "square-letter-p",
     "square-parking-off": "square-letter-p-off",
+    "square-split-horizontal": "square-axis-vertical",
+    "square-split-vertical": "square-axis-horizontal",
     "triangle-alert": "triangle-exclamation-point",
     "triangles-centerline-dashed-horizontal": "carets-to-axis-dashed-horizontal",
     "triangles-centerline-dashed-vertical": "carets-to-axis-dashed-vertical",
     "unfold-horizontal": "arrows-from-axis-dashed-vertical",
-    "unfold-vertical": "arrows-from-axis-dashed-horizontal"
+    "unfold-vertical": "arrows-from-axis-dashed-horizontal",
+    "unlink": "link-broken",
+    "unlink-2": "link-horizontal-broken"
   },
   "retired": []
 }

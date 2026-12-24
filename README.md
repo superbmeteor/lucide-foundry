@@ -127,7 +127,7 @@ bun run update
 
 `generate` rewrites everything in `dist/` and `Sources/` and `LICENSE-LUCIDE`; never edit them by hand. For each library it lists the icons added, the icons redrawn, and the ids that have become aliases or been retired. Update the status line above and commit.
 
-The `update` workflow (`.github/workflows/update.yml`) runs `update` every day and from the Actions tab. When there's a new release, it runs `bun run check` and opens a pull request from the `update-lucide` branch, or refreshes the one already open. The pull request lists what `generate` reported. If `generate` stops on an id conflict, the workflow run fails, and GitHub emails whoever last edited the schedule.
+The `update` workflow (`.github/workflows/update.yml`) runs `update` every day and from the Actions tab. When there's a new release, it runs `bun run check` and opens a pull request from the `update-lucide` branch, or refreshes the one already open. A daily run leaves an open pull request alone if it already has the newest releases, so its approved checks stand; run the workflow from the Actions tab to regenerate it anyway, such as after changing the generator. The pull request lists what `generate` reported. If `generate` stops on an id conflict, the workflow run fails, and GitHub emails whoever last edited the schedule.
 
 - Ids carry forward from the current libraries and ids files, so generate from the last release, not from a clean checkout of an older one.
 - Lucide drops old aliases at major versions. To keep following renames, update to the last release of each major version before moving to the next.

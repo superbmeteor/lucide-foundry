@@ -1,7 +1,8 @@
 name: update
 
 # Checks npm daily for new lucide-static and @lucide/lab releases, and opens (or refreshes) a
-# pull request that regenerates the libraries from them.
+# pull request that regenerates the libraries from them. A daily run leaves an open pull request
+# that already has those releases alone; a run from the Actions tab always refreshes it.
 on:
   schedule:
     - cron: '17 6 * * *'
@@ -20,7 +21,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
       - run: bun install --frozen-lockfile
+      - id: open
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.ref_name }}
+        run: |
+          pr=$(gh pr list --head update-lucide --base "$BASE" --state open --json number --jq '.[0].number')
+          if [ -n "$pr" ]; then
+            git fetch --depth=1 origin update-lucide
+            git show FETCH_HEAD:package.json > "$RUNNER_TEMP/open-package.json"
+            echo "package=$RUNNER_TEMP/open-package.json" >> "$GITHUB_OUTPUT"
+          fi
       - id: update
+        env:
+          OPEN_PACKAGE: ${{ steps.open.outputs.package }}
         run: bun run update
       # A pull request opened with the workflow's token doesn't trigger check.yml, so check here.
       - if: steps.update.outputs.title

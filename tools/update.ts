@@ -13,7 +13,8 @@
  * bumped, since the About components show it. Otherwise this adds to the unreleased version.
  *
  * In GitHub Actions it writes `title` and `body` step outputs for the pull request; with nothing
- * to update it writes neither.
+ * to update it writes neither. OPEN_PACKAGE can name the package.json of an update pull request
+ * that is already open: if it has the versions this run would move to, there is nothing to update.
  */
 import { $ } from 'bun'
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
@@ -22,6 +23,8 @@ import { join } from 'node:path'
 const ROOT = join(import.meta.dir, '..')
 const PACKAGE = join(ROOT, 'package.json')
 const PACKAGES = ['lucide-static', '@lucide/lab']
+
+type Package = { version: string; devDependencies: Record<string, string> }
 
 const major = (v: string) => Number(v.split('.')[0])
 
@@ -38,6 +41,11 @@ export function next(current: string, versions: string[], latest: string): strin
 		.at(-1)
 }
 
+/** Whether `open`, an open update pull request's package.json, already has `version` and `deps`. */
+export const proposed = (open: Package, version: string, deps: Record<string, string>) =>
+	open.version === version &&
+	Object.entries(deps).every(([name, v]) => open.devDependencies[name] === v)
+
 async function releases(name: string) {
 	const url = `https://registry.npmjs.org/${name.replace('/', '%2f')}`
 	const res = await fetch(url, { headers: { accept: 'application/vnd.npm.install-v1+json' } })
@@ -51,7 +59,7 @@ async function releases(name: string) {
 
 async function main() {
 	const text = readFileSync(PACKAGE, 'utf8')
-	const pkg = JSON.parse(text) as { version: string; devDependencies: Record<string, string> }
+	const pkg = JSON.parse(text) as Package
 
 	const found = await Promise.all(
 		PACKAGES.map(async (name) => {
@@ -76,8 +84,21 @@ async function main() {
 	if (tagged) {
 		const [x, y] = pkg.version.split('.')
 		version = `${x}.${Number(y) + 1}.0`
-		writeFileSync(PACKAGE, text.replace(`"version": "${pkg.version}"`, `"version": "${version}"`))
 	}
+
+	const open = process.env.OPEN_PACKAGE
+	if (open) {
+		const deps = Object.fromEntries(PACKAGES.map((name) => [name, pkg.devDependencies[name] ?? '']))
+		for (const m of moves) deps[m.name] = m.to
+		if (proposed(JSON.parse(readFileSync(open, 'utf8')) as Package, version, deps)) {
+			const list = PACKAGES.map((name) => `${name} ${deps[name]}`).join(', ')
+			console.log(`the open pull request already has ${list}`)
+			return
+		}
+	}
+
+	if (tagged)
+		writeFileSync(PACKAGE, text.replace(`"version": "${pkg.version}"`, `"version": "${version}"`))
 
 	for (const m of moves) console.log(`${m.name} ${m.from} -> ${m.to}`)
 	await $`bun add --dev --exact ${moves.map((m) => `${m.name}@${m.to}`)}`.cwd(ROOT)

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { next } from './update.ts'
+import { next, proposed } from './update.ts'
 
 describe('next: the release to move to', () => {
 	test('the newest stable release of the current major', () => {
@@ -26,5 +26,33 @@ describe('next: the release to move to', () => {
 
 	test('0.x releases count as one major', () => {
 		expect(next('0.13.0', ['0.13.0', '0.14.0', '0.15.2'], '0.15.2')).toBe('0.15.2')
+	})
+})
+
+describe('proposed: whether an open pull request already has the update', () => {
+	const open = {
+		version: '0.5.0',
+		devDependencies: { 'lucide-static': '1.97.0', '@lucide/lab': '0.25.0', oxlint: '1.90.0' }
+	}
+
+	test('the same version and releases', () => {
+		expect(proposed(open, '0.5.0', { 'lucide-static': '1.97.0', '@lucide/lab': '0.25.0' })).toBe(
+			true
+		)
+	})
+
+	test('not when either package has a newer release', () => {
+		expect(proposed(open, '0.5.0', { 'lucide-static': '1.98.0', '@lucide/lab': '0.25.0' })).toBe(
+			false
+		)
+		expect(proposed(open, '0.5.0', { 'lucide-static': '1.97.0', '@lucide/lab': '0.26.0' })).toBe(
+			false
+		)
+	})
+
+	test('not when its version has since been tagged, so the update needs the next', () => {
+		expect(proposed(open, '0.6.0', { 'lucide-static': '1.97.0', '@lucide/lab': '0.25.0' })).toBe(
+			false
+		)
 	})
 })

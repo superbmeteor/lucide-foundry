@@ -11,7 +11,7 @@ Each icon is a reusable 24 × 24 `path` component whose id is its Lucide name (`
 
 This is an unofficial project. It is not affiliated with or endorsed by Lucide; it redistributes Lucide's icons under their license (see [License](#license)). It was called lucide-pen until 0.3.0.
 
-**Status: experiment.** Version 0.4.0 holds Lucide 1.73.0's 2,055 icons, plus 34 aliases for ids Lucide has renamed since 1.48.0, and lab 0.14.0's 357 icons, plus 1 alias for a lab id that has moved into Lucide (`layout-grid-plus`).
+**Status: experiment.** Version 0.4.0 holds Lucide 1.96.0's 2,212 icons, plus 53 aliases for ids Lucide has renamed since 1.48.0, and lab 0.25.0's 363 icons, plus 8 aliases for lab ids that have moved into Lucide (such as `layout-grid-plus`) and 14 retired ids that lab has dropped (such as `burger`).
 
 ## Using it in Pen
 
@@ -42,7 +42,7 @@ Moving from `@superbmeteor/lucide-pen` (0.2.0 or earlier) changes the folder the
 
 When Pen can't find an imported library, it silently turns the library's instances into local copies. `npx lucide-foundry link --check designs` changes nothing and exits 1 if any file would change, so it can guard CI or a pre-commit hook against broken paths.
 
-Pen's components panel lists every imported library's components in one list, sorted by name. So that ours stay together, they're named by group: `Lucide / activity`, `Lucide Aliases / circle-alert`, `Lucide Lab / burger`. Names are only labels; instances refer to the permanent ids, so names can change between releases without breaking anything.
+Pen's components panel lists every imported library's components in one list, sorted by name. So that ours stay together, they're named by group: `Lucide / activity`, `Lucide Aliases / circle-alert`, `Lucide Lab / venn`, `Lucide Lab Retired / burger`. Names are only labels; instances refer to the permanent ids, so names can change between releases without breaking anything.
 
 To see which release a file is using, place an instance of a library's About component, which is first in its group: `Lucide` (id `lucide:About`) or `Lucide Lab` (id `lucide-lab:About`). It shows the lucide-foundry version, the Lucide package and version with the date npm published it, and how many icons and aliases the library holds, and it updates when the library does.
 

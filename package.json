@@ -1,6 +1,6 @@
 {
 	"name": "@superbmeteor/lucide-foundry",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"private": true,
 	"description": "Lucide icons and Lucide lab icons as pen.dev component libraries and a Swift package, drawn as filled outlines",
 	"keywords": [
@@ -44,7 +44,7 @@
 		"@types/bun": "1.4.4",
 		"canvaskit-wasm": "0.42.0",
 		"lefthook": "2.1.16",
-		"lucide-static": "1.96.0",
+		"lucide-static": "1.98.0",
 		"oxfmt": "0.75.0",
 		"oxlint": "1.90.0",
 		"typescript": "7.0.2"
